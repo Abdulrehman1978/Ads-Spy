@@ -1,0 +1,88 @@
+# AdsSpy — See What Ads Your Competitors Run on Meta
+
+**Meta's Ad Library is public. AdsSpy turns it into competitor intelligence.**
+
+Every ad on Facebook and Instagram leaves a public trace in Meta's Ad Library. Advertisers who read those traces learn what competitors promote, which messages they repeat, and — most valuable of all — which ads have been running for months (long-running ads are usually profitable ads).
+
+AdsSpy collects ads through Meta's **official Ad Library API** and analyzes them:
+
+- **Top advertisers** in any niche or keyword
+- **Longest-running ads** — the market's silent vote for what works
+- **Keyword trends** in ad copy (offers, hooks, angles everyone uses)
+- **Active vs. ended** campaigns, with full history you save yourself
+
+```python
+from adsspy import AdLibraryClient, summarize
+
+client = AdLibraryClient()  # reads META_ACCESS_TOKEN from the environment
+ads = client.search_ads(search_terms="wireless headphones", countries=["FR", "DE"])
+report = summarize(ads)
+print(report["top_advertisers"])
+print(report["longest_running"][:3])
+```
+
+## Honest coverage limits (read this first)
+
+The Ad Library API is a transparency tool, not a universal spy tool:
+
+- It returns **ads of any type delivered in the EU/UK** (past year) plus **political and social-issue ads worldwide**. Commercial ads outside EU/UK are generally **not** in the API.
+- It shows creative, dates, platforms, and (for political ads) spend/impression **ranges** — never exact budgets or targeting of commercial ads.
+- Access is **free**, but Meta requires **identity confirmation** for your Facebook account before the API returns data (typically 1–3 business days). See `docs/SETUP.md`.
+
+Within those limits, AdsSpy is a real research edge — and the EU/UK market alone is enormous.
+
+## Why AdsSpy?
+
+- **Clear money story:** media buyers, agencies, and e-commerce brands already pay monthly for ad-intelligence tools. Per-seat pricing is standard (see `docs/BUSINESS.md`).
+- **Official API only:** no scraping, no ToS roulette. Public transparency data through Meta's own endpoint.
+- **Analysis built in:** collection is easy; insight is the product. Long-running-ad detection and keyword trends ship in v0.1.
+- **Pure Python, zero dependencies:** client, analyzer, and JSON storage run anywhere.
+- **Your history compounds:** save every collection run; trends over time are what competitors can't copy.
+
+## Quick start (no token needed)
+
+```bash
+git clone https://github.com/Brdx47/Ads-Spy.git
+cd Ads-Spy
+python demo.py
+```
+
+The demo analyzes 10 sample ads: top advertisers, longest-running ads, and trending keywords.
+
+To collect real ads, follow `docs/SETUP.md` (identity confirmation → developer app → token), then:
+
+```bash
+export META_ACCESS_TOKEN="your-long-lived-token"
+python -c "from adsspy import AdLibraryClient; print(len(AdLibraryClient().search_ads('shoes', ['FR'])))" 
+```
+
+## Business model (open-core)
+
+The engine is MIT-licensed and free. Revenue comes from hosted intelligence:
+
+- **Hosted collection:** scheduled searches, growing ad history, alerts on new competitor ads
+- **Dashboards:** niche reports, advertiser timelines, creative galleries
+- **AI summaries:** "3 competitors launched 'free shipping' angles this week"
+- **Team features:** saved niches, shared reports, API access
+
+See `docs/BUSINESS.md` for customers, pricing, go-to-market, and honest risks. No income is guaranteed.
+
+## Roadmap
+
+- [ ] New-ad alerts (watch a page/keyword, get notified)
+- [ ] Creative gallery export (snapshot links + copy, organized)
+- [ ] Spend/impression range tracking for political & social ads
+- [ ] Multi-country niche comparison
+- [ ] Hosted dashboard with history and alerts (open-core)
+
+## Contributing
+
+New analyzers, exporters (CSV, Sheets), and niche sample datasets are the most valuable contributions. Read `CONTRIBUTING.md`.
+
+## License
+
+MIT — free for personal and commercial use. See `LICENSE`.
+
+---
+
+*AdsSpy uses Meta's official Ad Library API and public transparency data only. Follow Meta's Platform Terms and Ad Library API terms. Long-running ads suggest — but do not prove — profitability.*

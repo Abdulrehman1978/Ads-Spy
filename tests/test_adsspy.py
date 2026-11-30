@@ -1,0 +1,85 @@
+"""AdsSpy tests. Run: python tests/test_adsspy.py (offline, no token needed)"""
+
+import os
+import sys
+import tempfile
+from datetime import date
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from adsspy import (build_url, keyword_trends, load_ads, longest_running,  # noqa: E402
+                    save_ads, summarize, top_advertisers)
+
+TODAY = date(2026, 11, 30)
+SAMPLE = os.path.join(os.path.dirname(__file__), "..", "samples", "ads.json")
+
+
+def sample_ads():
+    return load_ads(SAMPLE)
+
+
+def test_build_url_contains_endpoint_and_params():
+    url = build_url("wireless headphones", ["fr", "de"])
+    assert "/ads_archive?" in url
+    assert "search_terms=wireless+headphones" in url
+    assert "FR" in url and "DE" in url  # countries upper-cased
+    assert "access_token" not in url    # token goes in the header, never the URL
+
+
+def test_build_url_requires_terms_and_countries():
+    for bad in [("", ["FR"]), ("shoes", [])]:
+        try:
+            build_url(*bad)
+            raise AssertionError("expected ValueError")
+        except ValueError:
+            pass
+
+
+def test_top_advertisers_ranking():
+    ranking = top_advertisers(sample_ads())
+    assert ranking[0] == {"page_name": "SoundWave Audio", "ads": 4}, ranking
+
+
+def test_longest_running_ad_is_oldest_active():
+    ranked = longest_running(sample_ads(), today=TODAY)
+    assert ranked[0]["id"] == "ad-007", ranked[0]          # started 2026-05-20
+    assert ranked[0]["days_running"] == 194, ranked[0]
+    assert ranked[0]["active"] is True
+
+
+def test_ended_ad_duration_uses_stop_date():
+    ranked = longest_running(sample_ads(), today=TODAY)
+    ended = next(r for r in ranked if r["id"] == "ad-009")  # Jul 1 -> Jul 15
+    assert ended["days_running"] == 14 and ended["active"] is False, ended
+
+
+def test_keyword_trends_finds_themes_without_stopwords():
+    trends = keyword_trends(sample_ads())
+    words = [t["keyword"] for t in trends]
+    assert "headphones" in words and "sound" in words, words
+    assert "the" not in words and "with" not in words
+
+
+def test_summarize_totals():
+    report = summarize(sample_ads(), today=TODAY)
+    assert report["total_ads"] == 10
+    assert report["active_ads"] == 8 and report["ended_ads"] == 2
+    assert report["advertisers"] == 3
+
+
+def test_save_load_roundtrip():
+    ads = sample_ads()
+    fd, path = tempfile.mkstemp(suffix=".json")
+    os.close(fd)
+    try:
+        assert save_ads(ads, path) == 10
+        assert load_ads(path) == ads
+    finally:
+        os.remove(path)
+
+
+if __name__ == "__main__":
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    for t in tests:
+        t()
+        print(f"PASS {t.__name__}")
+    print(f"\n{len(tests)} tests passed.")

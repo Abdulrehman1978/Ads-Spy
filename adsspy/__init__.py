@@ -1,0 +1,11 @@
+"""AdsSpy — see what ads your competitors run on Meta (official Ad Library API)."""
+
+from .analyzer import (ad_duration_days, is_active, keyword_trends,
+                       longest_running, summarize, top_advertisers)
+from .client import AdLibraryClient, AdsSpyError, build_url
+from .store import load_ads, save_ads
+
+__version__ = "0.1.0"
+__all__ = ["AdLibraryClient", "AdsSpyError", "build_url", "summarize",
+           "top_advertisers", "longest_running", "keyword_trends",
+           "ad_duration_days", "is_active", "save_ads", "load_ads"]

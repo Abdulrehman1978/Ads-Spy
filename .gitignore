@@ -1,0 +1,21 @@
+# Secrets — NEVER commit tokens or .env files
+.env
+*.token
+credentials*.json
+
+# Collected data (keep your research history private)
+data/
+collected*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
