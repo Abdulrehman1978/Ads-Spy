@@ -7,10 +7,29 @@ name = "adsspy"
 version = "0.1.0"
 description = "See what ads your competitors run on Meta: official Ad Library API client + competitor analysis in pure Python."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 requires-python = ">=3.9"
+authors = [{ name = "AdsSpy Contributors" }]
 keywords = ["meta", "facebook-ads", "ad-library", "competitor-research", "ad-intelligence"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Office/Business",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Brdx47/Ads-Spy"
+Repository = "https://github.com/Brdx47/Ads-Spy"
+Issues = "https://github.com/Brdx47/Ads-Spy/issues"
 
 [tool.setuptools.packages.find]
 include = ["adsspy*"]
