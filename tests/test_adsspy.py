@@ -118,6 +118,27 @@ def test_load_ads_missing_file_raises_file_not_found():
             raise AssertionError("expected FileNotFoundError")
 
 
+def test_top_advertisers_empty():
+    assert top_advertisers([]) == []
+
+
+def test_longest_running_empty():
+    assert longest_running([]) == []
+
+
+def test_keyword_trends_empty():
+    assert keyword_trends([]) == []
+
+
+def test_summarize_empty():
+    result = summarize([])
+    assert result["total_ads"] == 0
+    assert result["active_ads"] == 0
+    assert result["ended_ads"] == 0
+    assert result["advertisers"] == 0
+    assert result["top_advertisers"] == []
+    assert result["longest_running"] == []
+    assert result["keyword_trends"] == []
 
 
 def test_keyword_trends_empty_list():
